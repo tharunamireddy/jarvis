@@ -1,0 +1,22 @@
+{
+  "provider_order": [
+    "openrouter",
+    "ollama",
+    "groq",
+    "google"
+  ],
+  "groq": {
+    "main_model": "llama-3.1-8b-instant"
+  },
+  "google": {
+    "main_model": "gemini-2.0-flash"
+  },
+  "openrouter": {
+    "main_model": "openai/gpt-5-mini"
+  },
+  "ollama": {
+    "main_model": "qwen3:8b",
+    "coder_model": "qwen2.5-coder:7b",
+    "planner_model": "deepseek-r1:8b"
+  }
+}

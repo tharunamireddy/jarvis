@@ -1,0 +1,11 @@
+{
+  "browser": "adapter",
+  "filesystem": "available",
+  "terminal": "available",
+  "memory": "available",
+  "voice": "partial",
+  "screenshot": "adapter",
+  "ui_control": "adapter",
+  "messaging": "adapter",
+  "deployment": "adapter"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Jarvis",
+  "tone": "conversational",
+  "verbosity": "adaptive",
+  "learning_enabled": true,
+  "memory_enabled": true,
+  "proactive_enabled": true,
+  "voice_enabled": true,
+  "assume_specific_language": false
+}
