@@ -1,51 +1,54 @@
 # Jarvis
 
-Personal AI assistant with agent routing, profile memory, optional voice tools,
-and fast API-backed model responses.
+Jarvis is a local AI assistant and productivity shell for Windows. It combines a conversational chat loop, specialized agents, persistent memory, model provider fallback, tool capability awareness, and optional voice plus local knowledge ingestion.
 
-## Run
+## Quick Start
 
 ```powershell
 venv\Scripts\python.exe main.py
 ```
 
-Type `exit`, `quit`, or `bye` to stop the chat loop.
+Use `exit`, `quit`, or `bye` to stop.
 
-More conversational mode:
+### Optional modes
 
 ```powershell
 venv\Scripts\python.exe main.py --speak
-```
-
-Voice input from an audio file:
-
-```powershell
 venv\Scripts\python.exe main.py --speak --voice-input
 ```
 
-Startup helper:
+### Startup helper
 
 ```powershell
 deployments\start_jarvis.ps1
 ```
 
-## Environment
+## What Jarvis Does
 
-Jarvis loads `.env` automatically. Supported keys:
+- Routes questions to specialized agents for code, teaching, planning, research, memory, and system actions.
+- Uses prompt templates and saved profile context to shape answers.
+- Stores recent conversation memory and long-term graph/project memory.
+- Supports flexible model provider fallback: Groq, Google, OpenRouter, and Ollama.
+- Includes local system introspection for PC performance queries.
+- Provides optional voice input/output and local knowledge indexing.
+
+## Configuration
+
+Jarvis reads `.env` and environment variables automatically.
+
+Supported values:
 
 ```env
 GROQ_API_KEY=
 GOOGLE_API_KEY=
 OPENROUTER_API_KEY=
 JARVIS_PROVIDER_ORDER=groq,google,openrouter,ollama
+JARVIS_PROVIDER=groq
 JARVIS_MAX_TOKENS=650
 JARVIS_TIMEOUT=25
 ```
 
-Fastest default path is Groq first, then Google, then OpenRouter, then local
-Ollama. You can force one provider with `JARVIS_PROVIDER=groq`.
-
-Optional model overrides:
+Model overrides:
 
 ```env
 GROQ_MODEL=llama-3.1-8b-instant
@@ -54,32 +57,50 @@ OPENROUTER_MODEL=google/gemini-2.0-flash-001
 OLLAMA_MODEL=qwen3:8b
 ```
 
-## Knowledge
+## Storage
 
-Index local files:
+- `memory/user_memory.json`: recent chat history.
+- `memory/profile.json`: user profile and preferences.
+- `data/jarvis_graph.db`: graph relationships and project events.
+- `data/projects/<project>/events.json`: project memory and event notes.
+- `knowledge/index.json`: local knowledge index for search.
+
+## Core Files
+
+- `main.py` — application entrypoint and CLI.
+- `core/jarvis.py` — main conversational loop and orchestration.
+- `jarvis_agents/orchestrator.py` — agent selection and prompt assembly.
+- `models/ollama_client.py` — provider fallback and model streaming.
+- `memory/memory_manager.py` — memory orchestration and profile persistence.
+- `memory/graph_store.py` — graph persistence using SQLite.
+- `memory/project_store.py` — project-specific event notes.
+- `tools/capability_registry.py` — declared available capabilities.
+- `knowledge/ingest.py` — local knowledge indexing.
+- `voice/stt.py`, `voice/tts.py` — optional speech input/output.
+
+## Help and Documentation
+
+- `docs/ARCHITECTURE.md` — architecture diagrams, component overview, and data flow.
+- `docs/API_DOCUMENTATION.md` — module-level API references.
+
+## Knowledge Ingestion
+
+Index files and folders into local knowledge:
 
 ```powershell
 venv\Scripts\python.exe knowledge\ingest.py path\to\file-or-folder
 ```
 
-PDF ingestion requires `pypdf`.
+PDF support requires `pypdf`.
 
-## Voice
+## Notes on Capabilities
 
-Speech-to-text and text-to-speech are lazy-loaded so normal chat startup stays
-fast. Voice mode requires the optional packages used by `voice/stt.py` and
-`voice/tts.py`.
+Jarvis tracks which capabilities are available through `tools/capability_registry.py`.
+Some actions require adapters or explicit confirmation before they can execute, especially system automation, browser control, messaging, and deployment.
 
-## Storage
+## Extending Jarvis
 
-- `memory/user_memory.json`: short chat memory.
-- `memory/profile.json`: durable user profile and preferences.
-- `data/jarvis_graph.db`: graph memory for relationships and project events.
-- `data/projects/<project>/events.json`: project-specific loopback memory.
-- `knowledge/index.json`: local knowledge index.
-
-## Capabilities
-
-Jarvis knows about filesystem, terminal, voice, screenshot, UI control, browser,
-messaging, and deployment capabilities through `tools/capability_registry.py`.
-Risky or account-affecting actions should be confirmed before execution.
+- Add prompt templates in `configs/prompts/`.
+- Add or modify agent routing rules in `jarvis_agents/orchestrator.py`.
+- Add new memory behaviors in `memory/memory_manager.py`.
+- Add new tool adapters in `tools/` and update capability descriptions.
