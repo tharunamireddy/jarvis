@@ -153,20 +153,19 @@ classDiagram
 ## Use Case Diagram
 
 ```mermaid
-usecaseDiagram
-  actor User
-  User --> (Start Jarvis)
-  User --> (Ask a question)
-  User --> (Request system action)
-  User --> (Speak via voice)
-  User --> (Store profile memory)
-  User --> (Index local knowledge)
-  User --> (Review project memory)
+flowchart LR
+  User[User] --> StartJarvis((Start Jarvis))
+  User --> AskQuestion((Ask a question))
+  User --> RequestSystemAction((Request system action))
+  User --> SpeakVoice((Speak via voice))
+  User --> StoreProfileMemory((Store profile memory))
+  User --> IndexKnowledge((Index local knowledge))
+  User --> ReviewProjectMemory((Review project memory))
 
-  (Ask a question) .> (Route to specialist agent)
-  (Request system action) .> (Use capability adapters)
-  (Store profile memory) .> (Save profile JSON)
-  (Index local knowledge) .> (Run knowledge ingestion)
+  AskQuestion -.-> RouteToAgent[Route to specialist agent]
+  RequestSystemAction -.-> UseCapabilityAdapters[Use capability adapters]
+  StoreProfileMemory -.-> SaveProfileJson[Save profile JSON]
+  IndexKnowledge -.-> RunKnowledgeIngestion[Run knowledge ingestion]
 ```
 
 ## Sequence Diagram
@@ -280,15 +279,15 @@ flowchart TD
 flowchart TD
   User --> CLI
   CLI --> Core
-  Core --> LocalCheck[Local response / performance queries]
-  Core --> AgentSelect[route_query()]
-  AgentSelect --> PromptBuild[build_system_prompt()]
-  Core --> MemoryFetch[format_recent_memories(), format_graph_memories(), format_project_memories()]
+  Core --> LocalCheck["Local response / performance queries"]
+  Core --> AgentSelect["route_query()"]
+  AgentSelect --> PromptBuild["build_system_prompt()"]
+  Core --> MemoryFetch["format_recent_memories(), format_graph_memories(), format_project_memories()"]
   Core --> Model
-  Model --> ProviderFallback[preferred_provider()/fallback]
-  Core --> AddMemory[add_memory()]
-  AddMemory --> ProjectEvent[add_project_event()]
-  AddMemory --> ProjectNote[add_project_note()]
+  Model --> ProviderFallback["preferred_provider()/fallback"]
+  Core --> AddMemory["add_memory()"]
+  AddMemory --> ProjectEvent["add_project_event()"]
+  AddMemory --> ProjectNote["add_project_note()"]
 ```
 
 ## Notes
